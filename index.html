@@ -1,22 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- title and logo -->
     <title>GitHub Issues Tracker</title>
     <link rel="shortcut icon" href="assets/github-logo.png" type="image/x-icon">
-
-    <!-- font awesome cdn -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-
     <!-- tailwind and daisyui -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
     <!-- google font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,90 +18,47 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="bg-base-200">
+<body>
 
-    <header>
-        <div class="navbar bg-base-100 shadow-sm p-5 flex-col gap-4 md:flex-row">
-            <div class="flex-1">
-                <a class="btn btn-ghost text-3xl"><img src="assets/github-logo.png" class="w-14 h-14">GitHub Issues Tracker</a>
-            </div>
-            <div class="flex gap-2">
-                <input type="text" placeholder="Search issue and hit enter key" id="search-input"
-                    class="input input-bordered text-base h-auto w-auto" />
-                <button class="btn bg-[#570DF8] text-white w-32 h-11"><i class="fa-solid fa-plus"></i> New
-                    Issue</button>
-            </div>
+    <div class="flex flex-col gap-6 mt-16 mb-6 text-center">
+        <div class="mx-auto">
+            <a href="">
+                <img src="assets/github-logo.png"/>
+            </a>
         </div>
-    </header>
-
-    <main class="container mx-auto mt-14">
-
-        <!-- buttons -->
-        <section class="flex gap-2 shadow-md rounded-lg bg-base-100 p-2 sm:p-6 mb-6">
-
-            <button onclick="displayIssues(allArr), manageBtnActive(id)" id="all"
-                class="btn btn-primary btn-active w-28 sm:w-32 h-11">All</button>
-
-            <button onclick="displayIssues(openArr), manageBtnActive(id)" id="open" class="btn w-28 sm:w-32 h-11">Open</button>
-
-            <button onclick="displayIssues(closedArr), manageBtnActive(id)" id="close"
-                class="btn w-28 sm:w-32 h-11">Closed</button>
-
-        </section>
-
-
-        <!-- 50 Issues -->
-        <section class="flex justify-between items-center p-6 rounded-t-lg border-b-2 border-gray-200 bg-base-100">
-
-            <div class="flex gap-3 items-center">
-                <div class="w-12 h-12 bg-[#ECE4FF] rounded-full flex items-center justify-center"><img src="assets/Aperture.png" alt=""></div>
-    
-                <div>
-                    <h1 class="text-4xl font-bold"><span id="issue-number"></span> Issues</h1>
-                    <p>Track and manage your project issues</p>
-                </div>
-            </div>
-            <div class="flex gap-4">
-                <p><span style="display: inline-block;" class="bg-green-600 w-3 h-3 my-auto rounded-full"></span> Open</p>
-                <p><span style="display: inline-block;" class="bg-purple-600 w-3 h-3 my-auto rounded-full"></span> Closed</p>
-            </div>
-        </section>
-
-        <hr class="text-black/5">
-
-
-        <!-- all issue card -->
-        <section id="all-issues"
-            class="shadow-md bg-base-100 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7 gap-y-10 mt-8">
-
-        </section>
-
-        <div id="spinner" class="flex justify-center mt-10 hidden"><span class="loading loading-dots loading-xl"></span>
+        <div class="mx-auto">
+            <a class="btn btn-ghost text-3xl">GitHub Issues Tracker</a>
+            <p>Sign in to manage your issues</p>
         </div>
+    </div>
 
+    <fieldset class="fieldset border-base-300 rounded-box max-w-lg border p-4 mx-auto text-lg">
 
+        <label class="label">Username</label>
+        <input type="text" id="username" class="input w-full mb-5" placeholder="Enter Username" />
 
-        <!-- Open the modal using ID.showModal() method -->
-        <!-- <button class="btn" onclick="my_modal_5.showModal()">open modal</button> -->
-        <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
-            <div class="modal-box">
-                <div id="modal-details" class="space-y-5">
-                    
-                </div>
-                <div class="modal-action">
-                    <form method="dialog">
-                        <!-- if there is a button in form, it will close the modal -->
-                        <button class="btn">Close</button>
-                    </form>
-                </div>
-            </div>
-        </dialog>
+        <label class="label">Password</label>
+        <input type="password" id="password" class="input w-full" placeholder="Enter Password" />
 
-    </main>
+        <button id="login-btn" class="btn btn-primary mt-4">Sign In</button>
+    </fieldset>
 
+    <script>
+        const username = document.getElementById("username");
+        const password = document.getElementById("password");
+        const loginBtn = document.getElementById("login-btn");
 
-    <script src="script/index.js"></script>
+        loginBtn.addEventListener('click', () => {
+            if (username.value === 'admin' && password.value === 'admin123') {
+                window.location.assign("/dashboard.html");
+            } else {
+                alert("Invalid Credentials!");
+                password.value = "";
+                return;
+            }
 
+        })
+    </script>
 </body>
 
 </html>
