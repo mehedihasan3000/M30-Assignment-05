@@ -1,5 +1,5 @@
 const loadLabelBadge = (arr) => {
-    const labelBadge = arr.map(item => `<span class="text-xl badge badge-soft p-3 rounded-full ${item === "bug" ? "badge-error" : item === "help wanted" ? "badge-warning" : item === "enhancement" ? "badge-success" : "badge-ghost"}">${item}</span>`);
+    const labelBadge = arr.map(item => `<span class="text-xl badge badge-soft p-3 rounded-full ${item === "bug" ? "badge-error" : item === "help wanted" ? "badge-warning" : item === "enhancement" ? "badge-success" : "badge-ghost"}">${item === "bug" ? `<i class="fa-solid fa-bug"></i>` : item === "help wanted" ? `<i class="fa-regular fa-life-ring"></i>` : item === "enhancement" ? `` : ``} ${item}</span>`);
     // console.log(labelBadge);
     return labelBadge.join(" ");
 }
@@ -11,6 +11,9 @@ const loadLabelBadge = (arr) => {
 const manageBtnActive = (id) => {
     document.querySelectorAll('.btn').forEach(item => item.classList.remove("btn-primary", "btn-active"));
     document.getElementById(id).classList.add("btn-primary", "btn-active");
+
+    //If there any value remain on search input field, when user click all,open,closed button then searchInput value should be empty. So that, user will not be confused
+    searchInput.value = "";
 }
 const manageSpinner = (status) => {
     if (status) {
@@ -31,19 +34,19 @@ const modal = async (id) => {
     `
             <h1 class="text-3xl font-bold">${json.data.title}</h1>
             <div>
-                <span class="badge badge-success">Opened</span> • <span>Opened by ${json.data.assignee}</span> • <span>${json.data.updatedAt.slice(0,10)}</span>
+                <span class="badge badge-success">Opened</span> • <span class="text-[#64748B]">Opened by ${json.data.assignee}</span> • <span class="text-[#64748B]">${json.data.updatedAt.slice(0,10)}</span>
             </div>
             <div class="">
                     ${loadLabelBadge(json.data.labels)}
             </div>
-            <p class="text-lg line-clamp-2">${json.data.description}</p>
+            <p class="text-[#64748B] text-lg line-clamp-2">${json.data.description}</p>
             <div class="flex gap-32 bg-base-200 p-5 rounded-lg">
                 <div>
-                    <p>Assignee:</p>
+                    <p class="text-[#64748B]">Assignee:</p>
                     <p class="text-xl font-semibold">${json.data.assignee}</p>
                 </div>
                 <div>
-                    <p>Priority:</p>
+                    <p class="text-[#64748B]">Priority:</p>
                     <p class="text-xl badge badge-soft p-3 rounded-full ${json.data.priority === "high" ? "badge-error" : json.data.priority === "medium" ? "badge-warning" : "badge-ghost"}">${json.data.priority.toUpperCase()}</p>
                 </div>
             </div>
@@ -84,13 +87,13 @@ const displayIssues = (issues) => {
                     <span class="text-xl badge badge-soft p-3 rounded-full ${issue.priority === "high" ? "badge-error" : issue.priority === "medium" ? "badge-warning" : "badge-ghost"}">${issue.priority.toUpperCase()}</span>
                 </div>
                 <h2 onclick="modal(${issue.id})" class="text-2xl font-semibold h-14 cursor-pointer">${issue.title}</h2>
-                <p class="text-lg line-clamp-2">${issue.description}</p>
+                <p class="text-[#64748B] text-lg line-clamp-2">${issue.description}</p>
                 <div class="">
                     ${loadLabelBadge(issue.labels)}
                 </div>
                 <hr class="text-black/15">
-                <div class="space-y-1">
-                    <p>#1 by ${issue.author}</p>
+                <div class="text-[#64748B] space-y-1">
+                    <p>#${issue.id} by ${issue.author}</p>
                     <p>${issue.createdAt.slice(0,10)}</p>
                 </div>`;
         allIssues.append(issueCard);
