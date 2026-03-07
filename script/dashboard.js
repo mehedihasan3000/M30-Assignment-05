@@ -1,12 +1,9 @@
 const loadLabelBadge = (arr) => {
     const labelBadge = arr.map(item => `<span class="text-xl badge badge-soft p-3 rounded-full ${item === "bug" ? "badge-error" : item === "help wanted" ? "badge-warning" : item === "enhancement" ? "badge-success" : "badge-ghost"}">${item === "bug" ? `<i class="fa-solid fa-bug"></i>` : item === "help wanted" ? `<i class="fa-regular fa-life-ring"></i>` : item === "enhancement" ? `` : ``} ${item}</span>`);
-    // console.log(labelBadge);
+
     return labelBadge.join(" ");
 }
-// document.querySelector('.btn').addEventListener('click', () => {
-//     document.querySelectorAll('.btn').forEach(item => item.classList.remove("btn-primary", "btn-active"));
-//     document.querySelector('.btn').classList.add("btn-primary", "btn-active");
-// })
+
 
 const manageBtnActive = (id) => {
     document.querySelectorAll('.btn').forEach(item => item.classList.remove("btn-primary", "btn-active"));
@@ -15,6 +12,7 @@ const manageBtnActive = (id) => {
     //If there any value remain on search input field, when user click all,open,closed button then searchInput value should be empty. So that, user will not be confused
     searchInput.value = "";
 }
+
 const manageSpinner = (status) => {
     if (status) {
         document.getElementById("spinner").classList.remove("hidden");
@@ -24,6 +22,8 @@ const manageSpinner = (status) => {
         document.getElementById("all-issues").classList.remove("hidden");
     }
 }
+
+
 const modal = async (id) => {
     const url = `https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`;
     const response = await fetch(url);
@@ -72,13 +72,13 @@ const loadIssues = async () => {
     manageSpinner(false);
 }
 const displayIssues = (issues) => {
-    // manageSpinner(true);
+
     document.getElementById("issue-number").innerText = issues.length;
     const allIssues = document.getElementById("all-issues");
     allIssues.innerHTML = "";
 
     issues.forEach(issue => {
-        // console.log(issue);
+
         const issueCard = document.createElement("div");
         issueCard.className = `card bg-base-100 shadow-md p-5 space-y-5 border-t-5 ${issue.status === 'open' ? "border-green-600" : "border-purple-600"}`
         issueCard.innerHTML = 
@@ -98,8 +98,6 @@ const displayIssues = (issues) => {
                 </div>`;
         allIssues.append(issueCard);
     })
-
-    // manageSpinner(false);
 }
 
 loadIssues();
