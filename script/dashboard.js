@@ -34,7 +34,7 @@ const modal = async (id) => {
     `
             <h1 class="text-3xl font-bold">${json.data.title}</h1>
             <div>
-                <span class="badge badge-success">Opened</span> • <span class="text-[#64748B]">Opened by ${json.data.assignee}</span> • <span class="text-[#64748B]">${json.data.updatedAt.slice(0,10)}</span>
+                <span class="text-white badge ${json.data.status === 'open' ? "bg-green-600" : "bg-purple-600"}">${json.data.status === 'open' ? "Opened" : "Closed"}</span> • <span class="text-[#64748B]">${json.data.status === 'open' ? "Opened" : "Closed"} by ${json.data.assignee}</span> • <span class="text-[#64748B]">${json.data.updatedAt.slice(0,10)}</span>
             </div>
             <div class="">
                     ${loadLabelBadge(json.data.labels)}
