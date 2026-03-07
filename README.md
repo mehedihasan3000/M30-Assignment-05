@@ -1,54 +1,10 @@
-### 🚀 Challenges
+### 🚀 All Question's Answer
+    1️⃣ var is old. we should not used it. Ok, let and const is ES6 feature. let is reassignable, const is not a reassignable.
 
+    2️⃣ The spread operator is used to copy array and object without keep reference. It helps to avoid error. It has a shallow copy power.
 
-- Show the card Top border based on their category(open, closed), open card will have Green Boder, closed card will have a purple border on top. 
+    3️⃣ map() looped all over the array, filter looped just only those array items that follow the given condition & also map(), filter() return an array and forEach looped all over the array but doesn't provide return
 
-- Loading spinner on data load
+    4️⃣ Arrow function is the shortcut of normal function. Ex. const arrowFunc = (parameter) => {code...}
 
-- Show active button on changing category names
-
-- Implement Search Functionality and 8 meaningful github commit.  
-
-- Create a readme file and answer this question on your own. Don’t copy-paste from Google or any AI chatbot. 
-    - 1️⃣ What is the difference between var, let, and const?
-    - 2️⃣ What is the spread operator (...)?
-    - 3️⃣ What is the difference between map(), filter(), and forEach()?
-    - 4️⃣ What is an arrow function?
-    - 5️⃣ What are template literals?
-
-
----
-
-## 🛠️ Technology Stack
-
-- **HTML**
-- **CSS** (Vanilla/Tailwind/DaisyUI)
-- **JavaScript** (Vanilla)
-
----
-
-## 🔑 Demo Credentials
-
-```text
-Username: admin
-Password: admin123
-```
-
-
----
-
-### Optional: 
- - No need to show status: Open, Closed styles On modals. 
- - No Need to show icon on labels 
- - No need to apply styles on Priority 
---- 
-
-
-## 📤 What to submit
-
-- **GitHub Repository Link:**
-- **Live Site Link:**
-
----
-
-
+    5️⃣ Template literals is used to write multiple line html code on JS file or inside script if I use Internal JS. Inside template string we can use dynamic variable like `${variable}`
