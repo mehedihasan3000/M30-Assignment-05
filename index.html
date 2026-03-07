@@ -28,11 +28,10 @@
 
 <body class="bg-base-200">
 
-    <header class="">
+    <header>
         <div class="navbar bg-base-100 shadow-sm p-5 flex-col gap-4 md:flex-row">
             <div class="flex-1">
-                <a class="btn btn-ghost text-3xl"><img src="assets/github-logo.png" class="w-14 h-14 "> <span
-                        class="">GitHub Issues Tracker</span></a>
+                <a class="btn btn-ghost text-3xl"><img src="assets/github-logo.png" class="w-14 h-14">GitHub Issues Tracker</a>
             </div>
             <div class="flex gap-2">
                 <input type="text" placeholder="Search issue and hit enter key" id="search-input"
@@ -46,30 +45,34 @@
     <main class="container mx-auto mt-14">
 
         <!-- buttons -->
-        <section class="flex gap-2 shadow-md rounded-lg bg-base-100 p-6 mb-6">
+        <section class="flex gap-2 shadow-md rounded-lg bg-base-100 p-2 sm:p-6 mb-6">
 
             <button onclick="displayIssues(allArr), manageBtnActive(id)" id="all"
-                class="btn btn-primary btn-active w-32 h-11">All</button>
+                class="btn btn-primary btn-active w-28 sm:w-32 h-11">All</button>
 
-            <button onclick="displayIssues(openArr), manageBtnActive(id)" id="open" class="btn w-32 h-11">Open</button>
+            <button onclick="displayIssues(openArr), manageBtnActive(id)" id="open" class="btn w-28 sm:w-32 h-11">Open</button>
 
             <button onclick="displayIssues(closedArr), manageBtnActive(id)" id="close"
-                class="btn w-32 h-11">Closed</button>
+                class="btn w-28 sm:w-32 h-11">Closed</button>
 
         </section>
 
 
         <!-- 50 Issues -->
-        <section class="flex items-center gap-3 p-6 rounded-t-lg border-b-2 border-gray-200 bg-base-100">
+        <section class="flex justify-between items-center p-6 rounded-t-lg border-b-2 border-gray-200 bg-base-100">
 
-            <div class="w-12 h-12 bg-[#ECE4FF] rounded-full flex items-center justify-center"><img
-                    src="assets/Aperture.png" alt=""></div>
-
-            <div>
-                <h1 class="text-4xl font-bold"><span id="issue-number"></span> Issues</h1>
-                <p>Track and manage your project issues</p>
+            <div class="flex gap-3 items-center">
+                <div class="w-12 h-12 bg-[#ECE4FF] rounded-full flex items-center justify-center"><img src="assets/Aperture.png" alt=""></div>
+    
+                <div>
+                    <h1 class="text-4xl font-bold"><span id="issue-number"></span> Issues</h1>
+                    <p>Track and manage your project issues</p>
+                </div>
             </div>
-
+            <div class="flex gap-4">
+                <p><span style="display: inline-block;" class="bg-green-600 w-3 h-3 my-auto rounded-full"></span> Open</p>
+                <p><span style="display: inline-block;" class="bg-purple-600 w-3 h-3 my-auto rounded-full"></span> Closed</p>
+            </div>
         </section>
 
         <hr class="text-black/5">

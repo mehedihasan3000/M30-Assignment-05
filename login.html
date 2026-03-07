@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="shortcut icon" href="" type="image/x-icon">
+    <!-- tailwind and daisyui -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="flex flex-col gap-6 mt-16 mb-6 text-center">
+        <div class="mx-auto">
+            <a href="">
+                <img src="assets/github-logo.png"/>
+            </a>
+        </div>
+        <div class="mx-auto">
+            <a class="btn btn-ghost text-3xl">GitHub Issues Tracker</a>
+            <p>Sign in to manage your issues</p>
+        </div>
+    </div>
+
+    <fieldset class="fieldset border-base-300 rounded-box max-w-lg border p-4 mx-auto text-lg">
+
+        <label class="label">Username</label>
+        <input type="text" id="username" class="input w-full mb-5" placeholder="Enter Username" />
+
+        <label class="label">Password</label>
+        <input type="password" id="password" class="input w-full" placeholder="Enter Password" />
+
+        <button id="login-btn" class="btn btn-primary mt-4">Sign In</button>
+    </fieldset>
+
+    <script>
+        const username = document.getElementById("username");
+        const password = document.getElementById("password");
+        const loginBtn = document.getElementById("login-btn");
+
+        loginBtn.addEventListener('click', () => {
+            if (username.value === 'admin' && password.value === 'admin123') {
+                window.location.assign("/index.html");
+            } else {
+                alert("Invalid Credentials!");
+                password.value = "";
+                return;
+            }
+
+        })
+    </script>
+</body>
+
+</html>
